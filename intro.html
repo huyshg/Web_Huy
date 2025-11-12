@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giới Thiệu Rối Nước Hà Nội - Nghệ thuật truyền thống Việt Nam</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "HeaderFont";
+        src: url("FontA.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      /* Khai báo font chữ cho body */
+      @font-face {
+        font-family: "BodyFont";
+        src: url("FontB.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      /* NỀN HÌNH ẢNH XUYÊN SUỐT */
+      body {
+        font-family: "BodyFont", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("http://redsvn.net/wp-content/uploads/2020/06/shutterstock_1070309969-1200x800.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header - GIỮ NGUYÊN NHƯ CŨ */
+      header {
+        font-family: "HeaderFont", "Segoe UI", Tahoma, Geneva, Verdana,
+          sans-serif;
+        background: url("HeaderBack.png");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 1rem 0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+      }
+
+      nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Hero Section - HÒA VÀO NỀN */
+      .intro-hero {
+        color: white;
+        text-align: center;
+        padding: 150px 0 100px;
+        margin-bottom: 40px;
+      }
+
+      .intro-hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .intro-hero p {
+        font-size: 1.3rem;
+        max-width: 800px;
+        margin: 0 auto;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Sections - HÒA VÀO NỀN */
+      section {
+        padding: 80px 0;
+        margin-bottom: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      section h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: white;
+        font-size: 2.5rem;
+        position: relative;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      section h2:after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: #ca3737;
+        margin: 15px auto;
+        border-radius: 2px;
+      }
+
+      .section-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .text-content {
+        flex: 1;
+        min-width: 300px;
+        color: white;
+      }
+
+      .text-content p {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .image-content {
+        flex: 1;
+        min-width: 300px;
+        text-align: center;
+      }
+
+      .image-content img {
+        max-width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .image-content img:hover {
+        transform: scale(1.03);
+      }
+
+      /* History Section */
+      .history {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .history .text-content {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .history .image-content {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 15px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* Features Section */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+      }
+
+      .feature-card {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .feature-img {
+        height: 220px;
+        background-color: #ddd;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .feature-info {
+        padding: 25px;
+        color: white;
+      }
+
+      .feature-info h3 {
+        color: white;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .feature-info p {
+        line-height: 1.7;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Theaters Section */
+      .theaters {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .theater-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+      }
+
+      .theater-card {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 350px;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .theater-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .theater-img {
+        height: 220px;
+        background-color: #ddd;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .theater-info {
+        padding: 25px;
+        color: white;
+      }
+
+      .theater-info h3 {
+        color: white;
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .theater-info p {
+        margin-bottom: 12px;
+        line-height: 1.6;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .theater-info .address {
+        color: rgba(255, 255, 255, 0.9);
+        font-style: italic;
+        font-size: 0.95rem;
+      }
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          margin-top: 15px;
+          justify-content: center;
+        }
+
+        nav ul li {
+          margin: 0 10px;
+        }
+
+        .intro-hero {
+          padding: 100px 0 60px;
+        }
+
+        .intro-hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .section-content {
+          flex-direction: column;
+          gap: 30px;
+        }
+
+        section {
+          padding: 60px 0;
+        }
+
+        section h2 {
+          font-size: 2rem;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .theater-list {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .theater-card {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span>Nghệ Thuật Múa Rối Nước Hà Nội</span>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li><a href="history.html">Lịch sử</a></li>
+              <li><a href="characters.html">Rối nước</a></li>
+              <li><a href="performance.html">Nhóm</a></li>
+              <li>
+                <a
+                  href="intro.html"
+                  style="background-color: rgba(255, 255, 255, 0.2)"
+                  >Giới thiệu
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="intro-hero">
+      <div class="container">
+        <h1>Nghệ Thuật Múa Rối Nước Hà Nội</h1>
+        <p>
+          Khám phá vẻ đẹp độc đáo của loại hình nghệ thuật dân gian đã tồn tại
+          hơn 1000 năm tại thủ đô văn hiến
+        </p>
+      </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="introduction">
+      <div class="container">
+        <h2>Giới Thiệu Chung</h2>
+        <div class="section-content">
+          <div class="text-content">
+            <p>
+              Múa rối nước là một loại hình nghệ thuật sân khấu dân gian độc đáo
+              của Việt Nam, phát triển mạnh mẽ từ thời nhà Lý (thế kỷ 11) tại
+              vùng đồng bằng Bắc Bộ. Tại Hà Nội, nghệ thuật này đã được gìn giữ
+              và phát triển qua nhiều thế hệ, trở thành một nét văn hóa đặc
+              trưng của thủ đô.
+            </p>
+            <p>
+              Khác với các hình thức múa rối thông thường, rối nước được biểu
+              diễn trên mặt nước, với các con rối được điều khiển bằng hệ thống
+              máy, dây và sào dưới nước. Sân khấu chính là mặt nước, thường là
+              ao, hồ hoặc bể nước được xây dựng đặc biệt.
+            </p>
+            <p>
+              Rối nước Hà Nội không chỉ là nghệ thuật biểu diễn mà còn là phương
+              tiện lưu giữ những giá trị văn hóa, phong tục tập quán và tín
+              ngưỡng của người dân vùng đồng bằng Bắc Bộ.
+            </p>
+          </div>
+          <div class="image-content">
+            <img
+              src="https://cdn.realtech.com.vn/uploads/gostay/news/4110/kinh-nghiem-kham-pha-lang-roi-nuoc-dao-thuc-6.jpg"
+              alt="Múa rối nước Hà Nội"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history">
+      <div class="container">
+        <h2>Lịch Sử Phát Triển Tại Hà Nội</h2>
+        <div class="section-content">
+          <div class="text-content">
+            <p>
+              Nghệ thuật rối nước tại Hà Nội có lịch sử lâu đời, gắn liền với sự
+              phát triển của kinh thành Thăng Long. Từ thế kỷ 11, dưới thời nhà
+              Lý, rối nước đã trở thành một loại hình giải trí được ưa chuộng
+              trong cung đình và trong dân gian.
+            </p>
+            <p>
+              Vào thế kỷ 17-18, rối nước phát triển mạnh mẽ tại các làng xã ven
+              sông Hồng, đặc biệt là ở các làng Nguyên Xá, Đào Thục, Đồng Ngư,
+              Bình Phú - những cái nôi của nghệ thuật rối nước truyền thống.
+            </p>
+            <p>
+              Trong thời kỳ hiện đại, Nhà hát Múa rối Thăng Long được thành lập
+              năm 1969 đã trở thành trung tâm bảo tồn và phát triển nghệ thuật
+              rối nước Hà Nội, thu hút hàng ngàn khách du lịch trong và ngoài
+              nước mỗi năm.
+            </p>
+          </div>
+          <div class="image-content">
+            <img
+              src="https://vnp.1cdn.vn/2023/01/04/san-khau-mua-roi-nuoc-4.jpeg"
+              alt="Lịch sử rối nước Hà Nội"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2>Đặc Trưng Nổi Bật</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div
+              class="feature-img"
+              style="
+                background-image: url('https://vnp.1cdn.vn/2023/01/10/img_5230.jpg');
+              "
+            ></div>
+            <div class="feature-info">
+              <h3>Sân Khấu Độc Đáo</h3>
+              <p>
+                Sân khấu rối nước là mặt nước, thường là một bể nước được che
+                kín bằng một tấm màn gọi là "thủy đình". Người điều khiển rối
+                đứng sau tấm màn này, điều khiển các con rối thông qua hệ thống
+                máy, dây và sào dưới nước.
+              </p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div
+              class="feature-img"
+              style="
+                background-image: url('https://vnp.1cdn.vn/2023/01/04/16.-quote-cac-con-roi-nuoc-truyen-thong-la-ket-qua.png');
+              "
+            ></div>
+            <div class="feature-info">
+              <h3>Nhân Vật Đa Dạng</h3>
+              <p>
+                Các nhân vật trong rối nước Hà Nội rất đa dạng, từ những hình
+                tượng quen thuộc trong đời sống nông thôn như chú Tễu, người
+                nông dân, con vật, đến các nhân vật lịch sử, thần thoại và cả
+                những đề tài hiện đại.
+              </p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div
+              class="feature-img"
+              style="
+                background-image: url('https://kenh14cdn.com/Images/Uploaded/Share/2011/11/19/111119kpmuaroinuoc5.jpg');
+              "
+            ></div>
+            <div class="feature-info">
+              <h3>Âm Nhạc Đặc Trưng</h3>
+              <p>
+                Âm nhạc trong rối nước là yếu tố không thể thiếu, thường sử dụng
+                các nhạc cụ dân tộc như trống, chiêng, sáo, nhị, đàn bầu... tạo
+                nên không khí sống động, hấp dẫn cho vở diễn.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Theaters Section -->
+    <section class="theaters">
+      <div class="container">
+        <h2>Địa Điểm Biểu Diễn Tại Hà Nội</h2>
+        <div class="theater-list">
+          <div class="theater-card">
+            <div
+              class="theater-img"
+              style="
+                background-image: url('https://statics.vinpearl.com/nha-hat-mua-roi-thang-long-1_1681313360.jpeg');
+              "
+            ></div>
+            <div class="theater-info">
+              <h3>Nhà hát Múa rối Thăng Long</h3>
+              <p class="address">57B Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội</p>
+              <p>
+                Nhà hát Múa rối Thăng Long là địa điểm biểu diễn rối nước nổi
+                tiếng nhất tại Hà Nội, thu hút hàng ngàn khách du lịch mỗi năm.
+                Nhà hát có lịch biểu diễn thường xuyên với nhiều vở diễn đặc
+                sắc.
+              </p>
+            </div>
+          </div>
+          <div class="theater-card">
+            <div
+              class="theater-img"
+              style="
+                background-image: url('https://bvhttdl.mediacdn.vn/documents/491975/1024281/mua+roi+2.jpg');
+              "
+            ></div>
+            <div class="theater-info">
+              <h3>Nhà hát Múa rối Việt Nam</h3>
+              <p class="address">361 Trường Chinh, Thanh Xuân, Hà Nội</p>
+              <p>
+                Là một trong những nhà hát múa rối lớn nhất Việt Nam, nơi đây
+                thường xuyên tổ chức các buổi biểu diễn rối nước phục vụ khán
+                giả trong nước và quốc tế.
+              </p>
+            </div>
+          </div>
+          <div class="theater-card">
+            <div
+              class="theater-img"
+              style="
+                background-image: url('https://images.baodantoc.vn/uploads/2023/Th%C3%A1ng%204/Ng%C3%A0y%206/TRUNG/M%C3%BAa%20r%E1%BB%91i%20n%C6%B0%E1%BB%9Bc/2.jpg');
+              "
+            ></div>
+            <div class="theater-info">
+              <h3>Làng nghề rối nước Đào Thục</h3>
+              <p class="address">Xã Thụy Lâm, huyện Đông Anh, Hà Nội</p>
+              <p>
+                Làng Đào Thục là một trong những cái nôi của nghệ thuật rối nước
+                truyền thống. Du khách có thể đến đây để trải nghiệm không gian
+                văn hóa đặc trưng và xem các buổi biểu diễn rối nước dân gian.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

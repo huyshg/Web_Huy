@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giới Thiệu Rối Nước Hà Nội - Nghệ thuật truyền thống Việt Nam</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "HeaderFont";
+        src: url("FontA.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      /* Khai báo font chữ cho body */
+      @font-face {
+        font-family: "BodyFont";
+        src: url("FontB.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      /* THÊM NỀN HÌNH ẢNH */
+      body {
+        font-family: "BodyFont", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("http://redsvn.net/wp-content/uploads/2020/06/shutterstock_1070309969-1200x800.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header - GIỮ NGUYÊN */
+      header {
+        font-family: "HeaderFont", "Segoe UI", Tahoma, Geneva, Verdana,
+          sans-serif;
+        background: url("HeaderBack.png");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 1rem 0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+      }
+
+      nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Hero Section */
+      .intro-hero {
+        color: white;
+        text-align: center;
+        padding: 150px 0 100px;
+        margin-bottom: 40px;
+      }
+
+      .intro-hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .intro-hero p {
+        font-size: 1.3rem;
+        max-width: 800px;
+        margin: 0 auto;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Sections - TRONG SUỐT */
+      section {
+        padding: 60px 0;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        margin-bottom: 30px;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      section h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: white;
+        font-size: 2.5rem;
+        position: relative;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      section h2:after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: #ca3737;
+        margin: 15px auto;
+        border-radius: 2px;
+      }
+
+      .section-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .text-content {
+        flex: 1;
+        min-width: 300px;
+        color: white;
+      }
+
+      .text-content p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .image-content {
+        flex: 1;
+        min-width: 300px;
+        text-align: center;
+      }
+
+      .image-content img {
+        max-width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border: 3px solid rgba(255, 255, 255, 0.3);
+      }
+
+      /* Project Information */
+      .project-info {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .project-title {
+        font-size: 1.5rem;
+        color: white;
+        margin-bottom: 15px;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .project-details {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 10px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .instructor {
+        font-size: 1rem;
+        color: #ca3737;
+        font-weight: 600;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Team Section */
+      .team-section {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .team-member {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        text-align: center;
+        padding: 25px 20px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .team-member:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* CẬP NHẬT PHẦN AVATAR */
+      .member-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        margin: 0 auto 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        position: relative;
+      }
+
+      .member-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.3s ease;
+      }
+
+      .team-member:hover .member-avatar img {
+        transform: scale(1.05);
+      }
+
+      .leader .member-avatar {
+        border-color: #ca3737;
+        box-shadow: 0 5px 20px rgba(202, 55, 55, 0.4);
+      }
+
+      .leader .member-avatar::after {
+        content: "👑";
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #ca3737;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        z-index: 2;
+      }
+
+      .member-name {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: white;
+        margin-bottom: 8px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .member-id {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .member-role {
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 5px 15px;
+        background: rgba(202, 55, 55, 0.3);
+        border-radius: 20px;
+        display: inline-block;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      /* University Section */
+      .university-section {
+        text-align: center;
+        padding: 40px 30px;
+        background: rgba(26, 82, 118, 0.8);
+        color: white;
+        border-radius: 15px;
+        margin: 30px 0;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .university-name {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .university-logo {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: #f1c40f;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .university-section p {
+        color: rgba(255, 255, 255, 0.9);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a5276;
+        color: white;
+        padding: 40px 0 20px;
+        margin-top: 40px;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .footer-section {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-section h3:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 3px;
+        background: #3498db;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        margin-bottom: 10px;
+        display: block;
+        color: #ddd;
+        text-decoration: none;
+      }
+
+      .footer-section a:hover {
+        color: white;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          margin-top: 15px;
+          justify-content: center;
+        }
+
+        nav ul li {
+          margin: 0 10px;
+        }
+
+        .intro-hero {
+          padding: 100px 0 60px;
+        }
+
+        .intro-hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+
+        section {
+          padding: 40px 0;
+        }
+
+        section h2 {
+          font-size: 2rem;
+        }
+
+        .member-avatar {
+          width: 100px;
+          height: 100px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .member-avatar {
+          width: 90px;
+          height: 90px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span>Nghệ Thuật Múa Rối Nước Hà Nội</span>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li><a href="history.html">Lịch sử</a></li>
+              <li><a href="characters.html">Rối nước</a></li>
+              <li>
+                <a
+                  href="performance.html"
+                  style="background-color: rgba(255, 255, 255, 0.2)"
+                  >Nhóm</a
+                >
+              </li>
+              <li><a href="intro.html">Giới thiệu</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="intro-hero">
+      <div class="container">
+        <h1>Nhóm Thực Hiện</h1>
+        <p>
+          Đội ngũ sinh viên đam mê nghiên cứu và bảo tồn nghệ thuật múa rối nước
+          truyền thống Việt Nam
+        </p>
+      </div>
+    </section>
+
+    <!-- Project Information -->
+    <section class="introduction">
+      <div class="container">
+        <h2>Thông Tin Đề Tài</h2>
+        <div class="project-info">
+          <div class="project-title">
+            ĐỀ TÀI: Văn hóa Hà Nội - Văn hóa Đồng bằng sông Hồng
+          </div>
+          <div class="project-details">Lớp: D25CQTT01-N</div>
+          <div class="instructor">
+            Giảng viên hướng dẫn: ThS. Nguyễn Công Khanh
+          </div>
+        </div>
+        <div class="text-content" style="text-align: center; margin-top: 20px">
+          <p>
+            Chúng tôi là một nhóm sinh viên đam mê nghiên cứu và bảo tồn các giá
+            trị văn hóa truyền thống của Hà Nội nói riêng và vùng Đồng bằng sông
+            Hồng nói chung. Với sự hướng dẫn tận tình của giảng viên, chúng tôi
+            mong muốn đóng góp vào việc gìn giữ và phát huy bản sắc văn hóa dân
+            tộc thông qua việc tìm hiểu và giới thiệu về nghệ thuật múa rối nước
+            - một di sản văn hóa phi vật thể độc đáo của Việt Nam.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Members Section -->
+    <section class="team-section">
+      <div class="container">
+        <h2>Thành Viên Nhóm</h2>
+        <div class="team-grid">
+          <!-- Nhóm trưởng -->
+          <div class="team-member leader">
+            <div class="member-avatar">
+              <img src="ThanhPhong.jpg" alt="Trần Nguyễn Thành Phong" />
+            </div>
+            <div class="member-name">Trần Nguyễn Thành Phong</div>
+            <div class="member-id">N25DCTT051</div>
+            <div class="member-role">Nhóm trưởng</div>
+          </div>
+
+          <!-- Nhóm phó -->
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="Ot.jpg" alt="Võ Thanh Thủy An" />
+            </div>
+            <div class="member-name">Võ Thanh Thủy An</div>
+            <div class="member-id">N25DCTT004</div>
+            <div class="member-role">Nhóm phó</div>
+          </div>
+
+          <!-- Các thành viên khác -->
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="Han.jpg" alt="Trần Lê Ngọc Hân" />
+            </div>
+            <div class="member-name">Trần Lê Ngọc Hân</div>
+            <div class="member-id">N25DCTT018</div>
+          </div>
+
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="Huy.jpg" alt="Nguyễn Hoàng Anh Huy" />
+            </div>
+            <div class="member-name">Nguyễn Hoàng Anh Huy</div>
+            <div class="member-id">N25DCTT021</div>
+          </div>
+
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="BaoNgan.jpg" alt="Nguyễn Huỳnh Bảo Ngân" />
+            </div>
+            <div class="member-name">Nguyễn Huỳnh Bảo Ngân</div>
+            <div class="member-id">N25DCTT039</div>
+          </div>
+
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="quynhnhu.jpg" alt="Phan Thị Quỳnh Như" />
+            </div>
+            <div class="member-name">Phan Thị Quỳnh Như</div>
+            <div class="member-id">N25DCTT049</div>
+          </div>
+
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="Thu.jpg" alt="Đặng Thị Anh Thư" />
+            </div>
+            <div class="member-name">Đặng Thị Anh Thư</div>
+            <div class="member-id">N25DCTT065</div>
+          </div>
+
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="quynhtram.jpg" alt="Nguyễn Quỳnh Trâm" />
+            </div>
+            <div class="member-name">Nguyễn Quỳnh Trâm</div>
+            <div class="member-id">N25DCTT076</div>
+          </div>
+
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="TuUyen.jpg" alt="Cao Tú Uyên" />
+            </div>
+            <div class="member-name">Cao Tú Uyên</div>
+            <div class="member-id">N25DCTT082</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- University Section -->
+    <section>
+      <div class="container">
+        <div class="university-section">
+          <div class="university-logo">🏫</div>
+          <div class="university-name">
+            Học Viện Công Nghệ Bưu Chính Viễn Thông
+          </div>
+          <p>Nơi ươm mầm những tài năng công nghệ với tâm hồn Việt</p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

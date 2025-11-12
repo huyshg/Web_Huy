@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chế tác Rối Nước và Nhân vật Chú Tễu</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "HeaderFont";
+        src: url("FontA.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      /* Khai báo font chữ cho body */
+      @font-face {
+        font-family: "BodyFont";
+        src: url("FontB.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+      /* NỀN HÌNH ẢNH XUYÊN SUỐT */
+      body {
+        font-family: "BodyFont", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://api.nongthonviet.com.vn/media/6075926d068bb739ff92412d_images1479074_phuc_hoi_roi_co_o_lang_Ra.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header - GIỮ NGUYÊN */
+      header {
+        font-family: "HeaderFont", "Segoe UI", Tahoma, Geneva, Verdana,
+          sans-serif;
+        background: url("HeaderBack.png");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 1rem 0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+      }
+
+      nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Hero Section */
+      .hero {
+        color: white;
+        text-align: center;
+        padding: 150px 0 100px;
+        margin-bottom: 40px;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin: 0 auto;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Content Sections - TRONG SUỐT */
+      .section {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 60px 40px;
+        margin: 40px 0;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .section-title {
+        color: white;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        text-align: center;
+        position: relative;
+        padding-bottom: 15px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      .section-title:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: #ca3737;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+      }
+
+      .content-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(5px);
+        border-radius: 15px;
+        padding: 30px;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      .content-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .content-card h3 {
+        color: white;
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .content-card p {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.7;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .material-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+      }
+
+      .material-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        padding-left: 30px;
+        color: rgba(255, 255, 255, 0.9);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .material-list li:before {
+        content: "▸";
+        position: absolute;
+        left: 0;
+        color: #ca3737;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .material-list li:last-child {
+        border-bottom: none;
+      }
+
+      /* Character Analysis */
+      .character-analysis {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .character-image {
+        text-align: center;
+      }
+
+      .character-image img {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .character-image img:hover {
+        transform: scale(1.03);
+      }
+
+      .character-details h3 {
+        color: white;
+        margin-bottom: 15px;
+        font-size: 2rem;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      .character-role {
+        color: #ca3737;
+        font-weight: 600;
+        margin-bottom: 25px;
+        font-size: 1.2rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .character-details p {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.8;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .character-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 25px 0;
+      }
+
+      .feature-tag {
+        background: rgba(202, 55, 55, 0.3);
+        color: white;
+        padding: 8px 18px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(5px);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Process Steps */
+      .process-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .process-step {
+        display: flex;
+        gap: 25px;
+        align-items: flex-start;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 25px;
+        border-radius: 15px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .process-step:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(10px);
+      }
+
+      .step-number {
+        background: #ca3737;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        font-weight: bold;
+        flex-shrink: 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .step-content h4 {
+        color: white;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .step-content p {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.8;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a5276;
+        color: white;
+        padding: 40px 0 20px;
+        margin-top: 60px;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .footer-section {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-section h3:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 3px;
+        background: #3498db;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        margin-bottom: 10px;
+        display: block;
+        color: #ddd;
+        text-decoration: none;
+      }
+
+      .footer-section a:hover {
+        color: white;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          margin-top: 15px;
+          justify-content: center;
+        }
+
+        nav ul li {
+          margin: 0 10px;
+        }
+
+        .hero {
+          padding: 100px 0 60px;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .section {
+          padding: 40px 20px;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .character-analysis {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .process-step {
+          flex-direction: column;
+          text-align: center;
+          padding: 20px;
+        }
+
+        .step-number {
+          align-self: center;
+          margin-bottom: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span>Nghệ Thuật Múa Rối Nước Hà Nội</span>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li><a href="history.html">Lịch sử</a></li>
+              <li>
+                <a
+                  href="characters.html"
+                  style="background-color: rgba(255, 255, 255, 0.2)"
+                  >Rối nước</a
+                >
+              </li>
+              <li><a href="performance.html">Nhóm</a></li>
+              <li><a href="intro.html">Giới thiệu</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1>Chế tác Rối Nước</h1>
+        <p>
+          Khám phá quy trình chế tác con rối nước và phân tích chi tiết về nhân
+          vật biểu tượng Chú Tễu
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+      <!-- Materials Section -->
+      <section class="section">
+        <h2 class="section-title">Vật liệu chế tác rối nước</h2>
+        <div class="content-grid">
+          <div class="content-card">
+            <h3>Gỗ - Nguyên liệu chính</h3>
+            <p>
+              Gỗ sung là loại gỗ được ưa chuộng nhất trong chế tác rối nước vì
+              có đặc tính nhẹ, mềm, dễ chạm khắc và có khả năng nổi trên nước
+              tốt.
+            </p>
+            <ul class="material-list">
+              <li>Gỗ sung: Nhẹ, dễ chạm khắc, nổi tốt</li>
+              <li>Gỗ xoan: Độ bền cao, ít cong vênh</li>
+              <li>Gỗ mít: Mềm, dễ gia công</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h3>Sơn và màu</h3>
+            <p>
+              Các con rối được sơn nhiều lớp để chống thấm nước và tạo màu sắc
+              rực rỡ. Sơn ta truyền thống được ưa chuộng vì độ bền và an toàn.
+            </p>
+            <ul class="material-list">
+              <li>Sơn ta: Bền, chống thấm tốt</li>
+              <li>Màu khoáng: Tạo sắc độ tươi sáng</li>
+              <li>Véc ni: Bảo vệ bề mặt con rối</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h3>Hệ thống điều khiển</h3>
+            <p>
+              Hệ thống điều khiển bao gồm các thanh tre, dây và puli giúp nghệ
+              nhân điều khiển con rối từ phía sau màn che.
+            </p>
+            <ul class="material-list">
+              <li>Tre: Làm thanh điều khiển chính</li>
+              <li>Dây gai: Kết nối các bộ phận</li>
+              <li>Puli: Hỗ trợ chuyển động linh hoạt</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Puppet Structure Section -->
+      <section class="section">
+        <h2 class="section-title">Cấu trúc con rối nước</h2>
+        <div class="content-grid">
+          <div class="content-card">
+            <h3>Thân rối</h3>
+            <p>
+              Thân rối được chạm khắc rỗng bên trong để giảm trọng lượng và tăng
+              khả năng nổi. Mỗi con rối có kích thước từ 30-50cm.
+            </p>
+          </div>
+          <div class="content-card">
+            <h3>Hệ thống điều khiển</h3>
+            <p>
+              Mỗi con rối có từ 3-8 điểm điều khiển, cho phép thực hiện các động
+              tác phức tạp như gật đầu, vẫy tay, quay người.
+            </p>
+          </div>
+          <div class="content-card">
+            <h3>Đế nổi</h3>
+            <p>
+              Phần đế rỗng giúp con rối nổi trên mặt nước và ổn định trong quá
+              trình biểu diễn, thường được thiết kế phù hợp với từng nhân vật.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manufacturing Process Section -->
+      <section class="section">
+        <h2 class="section-title">Quy trình chế tác rối nước</h2>
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Chọn và xử lý gỗ</h4>
+              <p>
+                Gỗ được chọn lựa kỹ lưỡng, phơi khô tự nhiên trong 6-12 tháng để
+                tránh nứt vỡ và cong vênh. Gỗ sau khi phơi được cắt thành khối
+                phù hợp với kích thước con rối.
+              </p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Phác thảo và chạm khắc</h4>
+              <p>
+                Nghệ nhân phác thảo hình dáng nhân vật lên khối gỗ, sau đó dùng
+                đục và dao chuyên dụng để chạm khắc chi tiết. Quá trình này đòi
+                hỏi sự tỉ mỉ và kinh nghiệm lâu năm.
+              </p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Lắp ráp hệ thống điều khiển</h4>
+              <p>
+                Các khớp nối và hệ thống điều khiển được lắp đặt bên trong con
+                rối. Mỗi khớp được tính toán kỹ lưỡng để đảm bảo chuyển động
+                mượt mà và tự nhiên.
+              </p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Sơn và trang trí</h4>
+              <p>
+                Con rối được sơn nhiều lớp, mỗi lớp cách nhau 2-3 ngày để khô
+                hoàn toàn. Màu sắc và hoa văn được trang trí theo đặc trưng của
+                từng nhân vật.
+              </p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h4>Kiểm tra và hoàn thiện</h4>
+              <p>
+                Con rối được thử nghiệm trong nước để đảm bảo khả năng nổi và
+                vận hành trơn tru. Các chi tiết cuối cùng được điều chỉnh trước
+                khi đưa vào sử dụng.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Character Analysis Section -->
+      <section class="section">
+        <h2 class="section-title">Phân tích nhân vật Chú Tễu</h2>
+        <div class="character-analysis">
+          <div class="character-image">
+            <img
+              src="https://dauhomemade.vn/apps/uploads/2019/04/viber-image-2019-04-17-14.23.31.jpg"
+              alt="Chú Tễu"
+            />
+          </div>
+          <div class="character-details">
+            <h3>Chú Tễu</h3>
+            <div class="character-role">
+              Người dẫn chuyện và biểu tượng của nghệ thuật rối nước
+            </div>
+            <p>
+              Chú Tễu là nhân vật không thể thiếu trong các vở múa rối nước. Với
+              ngoại hình mập mạp, vui vẻ và hóm hỉnh, chú Tễu thường xuất hiện
+              đầu tiên để chào khán giả và giới thiệu về vở diễn.
+            </p>
+            <div class="character-features">
+              <span class="feature-tag">Hài hước</span>
+              <span class="feature-tag">Dẫn chuyện</span>
+              <span class="feature-tag">Biểu tượng</span>
+              <span class="feature-tag">Gần gũi</span>
+            </div>
+            <p>
+              Tên đầy đủ của chú là "Tễu", có nghĩa là "chú hề" trong tiếng Việt
+              cổ. Chú thường mặc một chiếc khố, để bụng phệ và có khuôn mặt rất
+              tươi cười, tạo cảm giác thân thiện, gần gũi với khán giả.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teu's Role Section -->
+      <section class="section">
+        <h2 class="section-title">Vai trò và ý nghĩa của Chú Tễu</h2>
+        <div class="content-grid">
+          <div class="content-card">
+            <h3>Người dẫn chuyện</h3>
+            <p>
+              Chú Tễu thường mở đầu và kết thúc các vở diễn, giới thiệu câu
+              chuyện và các nhân vật sẽ xuất hiện. Chú là cầu nối giữa sân khấu
+              và khán giả.
+            </p>
+          </div>
+          <div class="content-card">
+            <h3>Người tạo tiếng cười</h3>
+            <p>
+              Với tính cách hài hước, vui tươi, Chú Tễu mang lại tiếng cười sảng
+              khoái cho khán giả, tạo không khí vui vẻ trong suốt buổi biểu
+              diễn.
+            </p>
+          </div>
+          <div class="content-card">
+            <h3>Biểu tượng văn hóa</h3>
+            <p>
+              Chú Tễu không chỉ là một nhân vật mà còn là biểu tượng của nghệ
+              thuật rối nước Việt Nam, đại diện cho sự lạc quan, hồn nhiên của
+              người dân lao động.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

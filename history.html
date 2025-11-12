@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch sử Múa Rối Nước - Nghệ thuật truyền thống Việt Nam</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "HeaderFont";
+        src: url("FontA.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      /* Khai báo font chữ cho body */
+      @font-face {
+        font-family: "BodyFont";
+        src: url("FontB.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      body {
+        font-family: "BodyFont", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://vnp.1cdn.vn/2023/01/10/dtg08154-2.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        font-family: "HeaderFont", "Segoe UI", Tahoma, Geneva, Verdana,
+          sans-serif;
+        background: url("HeaderBack.png");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 1rem 0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+      }
+
+      nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Hero Section */
+      .history-hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://vnp.1cdn.vn/2023/01/10/dtg08154-2.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+        text-align: center;
+        padding: 120px 0;
+        margin-bottom: 40px;
+      }
+
+      .history-hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .history-hero p {
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin: 0 auto;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Origin Section */
+      .origin-section {
+        padding: 80px 0;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+      }
+
+      .origin-section.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .origin-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1547981609-4b6bf67b3f1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        opacity: 0.1;
+        z-index: -1;
+      }
+
+      .origin-content {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .origin-text {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        position: relative;
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: all 0.8s ease-out 0.2s;
+      }
+
+      .origin-section.revealed .origin-text {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .origin-text::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, #1a5276, #2980b9);
+        border-radius: 5px 0 0 5px;
+      }
+
+      .origin-image {
+        flex: 1;
+        text-align: center;
+        opacity: 0;
+        transform: translateX(50px);
+        transition: all 0.8s ease-out 0.4s;
+      }
+
+      .origin-section.revealed .origin-image {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .origin-image img {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .origin-image img:hover {
+        transform: scale(2);
+      }
+
+      .origin-title {
+        font-size: 2rem;
+        color: #1a5276;
+        margin-bottom: 15px;
+        font-weight: bold;
+        position: relative;
+        display: inline-block;
+      }
+
+      .origin-title::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: #2980b9;
+      }
+
+      /* Era Sections */
+      .era-section {
+        padding: 80px 0;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+      }
+
+      .era-section.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .era-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        opacity: 0.1;
+        z-index: -1;
+      }
+
+      .era-content {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .era-text {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        position: relative;
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: all 0.8s ease-out 0.2s;
+      }
+
+      .era-section.revealed .era-text {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .era-text::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, #1a5276, #2980b9);
+        border-radius: 5px 0 0 5px;
+      }
+
+      .era-image {
+        flex: 1;
+        text-align: center;
+        opacity: 0;
+        transform: translateX(50px);
+        transition: all 0.8s ease-out 0.4s;
+      }
+
+      .era-section.revealed .era-image {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .era-image img {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .era-image img:hover {
+        transform: scale(2);
+      }
+
+      .era-year {
+        font-size: 2rem;
+        color: #1a5276;
+        margin-bottom: 15px;
+        font-weight: bold;
+        position: relative;
+        display: inline-block;
+      }
+
+      .era-year::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: #2980b9;
+      }
+
+      .era-title {
+        font-size: 1.8rem;
+        color: #2980b9;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      /* Background patterns for different eras */
+      .ly-era::before {
+        background: linear-gradient(
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1547981609-4b6bf67b3f1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+      }
+
+      .tran-era::before {
+        background: linear-gradient(
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1547981609-4b6bf67b9d1c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+      }
+
+      .le-era::before {
+        background: linear-gradient(
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1588417460145-ec86e0e76f6c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+      }
+
+      .nguyen-era::before {
+        background: linear-gradient(
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+      }
+
+      .modern-era::before {
+        background: linear-gradient(
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+      }
+
+      .contemporary-era::before {
+        background: linear-gradient(
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.9)
+          ),
+          url("https://dauhomemade.vn/apps/themes/bundau/img/gate.jpg");
+      }
+
+      /* Features Section */
+      .features-section {
+        background: linear-gradient(135deg, #1a5276, #2980b9);
+        color: white;
+        padding: 80px 0;
+        margin-bottom: 40px;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+      }
+
+      .features-section.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 2.2rem;
+        position: relative;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out 0.2s;
+      }
+
+      .features-section.revealed .section-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .features-section .section-title {
+        color: white;
+      }
+
+      .section-title:after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: #3498db;
+        margin: 10px auto;
+        border-radius: 2px;
+      }
+
+      .features-section .section-title:after {
+        background: #fff;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+      }
+
+      .content-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+      }
+
+      .features-section.revealed .content-card {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .features-section.revealed .content-card:nth-child(1) {
+        transition-delay: 0.2s;
+      }
+
+      .features-section.revealed .content-card:nth-child(2) {
+        transition-delay: 0.4s;
+      }
+
+      .features-section.revealed .content-card:nth-child(3) {
+        transition-delay: 0.6s;
+      }
+
+      .content-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .content-card h3 {
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+      }
+
+      /* Gallery Section */
+      .gallery-section {
+        padding: 80px 0;
+        background: #f8f9fa;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+      }
+
+      .gallery-section.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .gallery-section .section-title {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out 0.2s;
+      }
+
+      .gallery-section.revealed .section-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+      }
+
+      .gallery-section.revealed .gallery-item {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .gallery-section.revealed .gallery-item:nth-child(1) {
+        transition-delay: 0.2s;
+      }
+
+      .gallery-section.revealed .gallery-item:nth-child(2) {
+        transition-delay: 0.3s;
+      }
+
+      .gallery-section.revealed .gallery-item:nth-child(3) {
+        transition-delay: 0.4s;
+      }
+
+      .gallery-section.revealed .gallery-item:nth-child(4) {
+        transition-delay: 0.5s;
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-5px);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+
+      .gallery-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: white;
+        padding: 20px 15px 15px;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover .gallery-caption {
+        transform: translateY(0);
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a5276;
+        color: white;
+        padding: 40px 0 20px;
+        margin-top: 40px;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .footer-section {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-section h3:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 3px;
+        background: #3498db;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        margin-bottom: 10px;
+        display: block;
+        color: #ddd;
+        text-decoration: none;
+      }
+
+      .footer-section a:hover {
+        color: white;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          margin-top: 15px;
+          justify-content: center;
+        }
+
+        nav ul li {
+          margin: 0 10px;
+        }
+
+        .history-hero {
+          padding: 80px 20px;
+          background-attachment: scroll;
+        }
+
+        .history-hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .origin-content,
+        .era-content {
+          flex-direction: column;
+          gap: 30px;
+        }
+
+        .origin-text,
+        .era-text {
+          padding: 30px 20px;
+        }
+
+        .origin-image img,
+        .era-image img {
+          max-width: 100%;
+        }
+
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+
+        .origin-section::before,
+        .era-section::before {
+          background-attachment: scroll;
+        }
+      }
+
+      /* Alternate layout for even sections */
+      .era-section:nth-child(even) .era-content {
+        flex-direction: row-reverse;
+      }
+
+      @media (max-width: 768px) {
+        .era-section:nth-child(even) .era-content {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span>Nghệ Thuật Múa Rối Nước Hà Nội</span>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li>
+                <a
+                  href="history.html"
+                  style="background-color: rgba(255, 255, 255, 0.2)"
+                  >Lịch sử</a
+                >
+              </li>
+              <li><a href="characters.html">Rối nước</a></li>
+              <li><a href="performance.html">Nhóm</a></li>
+              <li><a href="intro.html">Giới thiệu</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="history-hero">
+      <div class="container">
+        <h1>Lịch Sử Múa Rối Nước</h1>
+        <p>Hành trình hơn 1000 năm của nghệ thuật dân gian độc đáo Việt Nam</p>
+      </div>
+    </section>
+
+    <!-- Origin Section -->
+    <section class="origin-section">
+      <div class="container">
+        <div class="origin-content">
+          <div class="origin-text">
+            <h2 class="origin-title">Nguồn Gốc Và Bối Cảnh Ra Đời</h2>
+            <p>
+              Múa rối nước là loại hình nghệ thuật sân khấu dân gian độc đáo,
+              chỉ có duy nhất tại Việt Nam. Nghệ thuật này ra đời từ nền văn
+              minh lúa nước vùng châu thổ sông Hồng vào khoảng thế kỷ 11.
+            </p>
+            <p>
+              Ban đầu, đây là hình thức giải trí của người dân trong mùa lũ lụt
+              khi đồng ruộng ngập nước. Về sau, múa rối nước phát triển mạnh mẽ
+              và đạt đến đỉnh cao dưới thời Lý - Trần (thế kỷ XI-XII).
+            </p>
+            <p>
+              Nghệ thuật này bắt nguồn từ những trò chơi dân gian sử dụng con
+              rối, dần trở thành loại hình biểu diễn chuyên nghiệp. Thông qua
+              hình ảnh con rối, nghệ thuật múa rối nước phản ánh chân thực đời
+              sống lao động, sinh hoạt và tâm tư, tình cảm của người dân vùng
+              đồng bằng Bắc Bộ.
+            </p>
+            <p>
+              Ngày nay, múa rối nước không chỉ là di sản văn hóa quý báu của
+              Việt Nam mà còn thu hút hàng nghìn khán giả trong và ngoài nước.
+            </p>
+          </div>
+          <div class="origin-image">
+            <img
+              src="https://media-cdn-v2.laodong.vn/Storage/NewsPortal/2022/9/24/1096966/10-01.jpg"
+              alt="Nguồn gốc múa rối nước"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content - Era Sections -->
+    <!-- Thời Lý -->
+    <section class="era-section ly-era">
+      <div class="container">
+        <div class="era-content">
+          <div class="era-text">
+            <div class="era-year">Thế kỷ 11</div>
+            <h2 class="era-title">Khởi nguồn thời Lý</h2>
+            <p>
+              Múa rối nước ra đời tại vùng đồng bằng Bắc Bộ, gắn liền với đời
+              sống nông nghiệp và tín ngưỡng thờ cúng tổ tiên của người Việt cổ.
+              Nghệ thuật này bắt nguồn từ các nghi lễ cầu mưa thuận gió hòa, mùa
+              màng bội thu của cư dân nông nghiệp lúa nước.
+            </p>
+            <p>
+              Dưới thời nhà Lý, múa rối nước bắt đầu phát triển thành hình thức
+              giải trí, thường được biểu diễn trong các dịp lễ hội làng, tết
+              nguyên đán và các sự kiện trọng đại của cộng đồng.
+            </p>
+          </div>
+          <div class="era-image">
+            <img
+              src="https://bizweb.dktcdn.net/100/176/033/files/53bf8e5472159b4bc204.jpg?v=1578410783797"
+              alt="Múa rối nước thời Lý"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thời Trần -->
+    <section class="era-section tran-era">
+      <div class="container">
+        <div class="era-content">
+          <div class="era-text">
+            <div class="era-year">Thế kỷ 12-15</div>
+            <h2 class="era-title">Phát triển rực rỡ thời Trần</h2>
+            <p>
+              Dưới thời nhà Trần, múa rối nước phát triển mạnh mẽ và trở thành
+              loại hình nghệ thuật được yêu thích cả trong cung đình lẫn dân
+              gian. Các tích trò ngày càng phong phú, phản ánh đời sống văn hóa,
+              xã hội đương thời.
+            </p>
+            <p>
+              Nghệ thuật múa rối nước thời kỳ này đã có những bước tiến đáng kể
+              về kỹ thuật điều khiển con rối và xây dựng thủy đình. Các phường
+              rối nước chuyên nghiệp bắt đầu xuất hiện tại nhiều làng xã vùng
+              đồng bằng Bắc Bộ.
+            </p>
+          </div>
+          <div class="era-image">
+            <img
+              src="https://photo.znews.vn/w860/Uploaded/mdf_nsozxd/2019_01_07/c1_1.jpg"
+              alt="Múa rối nước thời Trần"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thời Lê -->
+    <section class="era-section le-era">
+      <div class="container">
+        <div class="era-content">
+          <div class="era-text">
+            <div class="era-year">Thế kỷ 16-18</div>
+            <h2 class="era-title">Lan tỏa ra công chúng thời Lê</h2>
+            <p>
+              Múa rối nước từ cung đình lan tỏa mạnh mẽ ra dân gian, trở thành
+              món ăn tinh thần không thể thiếu trong các lễ hội làng, hội xuân.
+              Nghệ thuật này gắn bó chặt chẽ với đời sống tâm linh và văn hóa
+              cộng đồng.
+            </p>
+            <p>
+              Thời kỳ này chứng kiến sự hình thành của nhiều phường rối nước nổi
+              tiếng với những nghệ nhân tài hoa. Các kỹ thuật điều khiển rối
+              ngày càng tinh xảo, tích trò đa dạng hơn, phản ánh toàn diện đời
+              sống xã hội.
+            </p>
+          </div>
+          <div class="era-image">
+            <img
+              src="https://file3.qdnd.vn/data/images/14/2022/01/19/thanhminh/lam-roi-nuoc17253733pm.jpg?dpi=150&quality=100&w=870"
+              alt="Múa rối nước thời Lê"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thời Nguyễn -->
+    <section class="era-section nguyen-era">
+      <div class="container">
+        <div class="era-content">
+          <div class="era-text">
+            <div class="era-year">Thế kỷ 19</div>
+            <h2 class="era-title">Hoàn thiện kỹ thuật thời Nguyễn</h2>
+            <p>
+              Các kỹ thuật điều khiển rối, hệ thống sào dây và hiệu ứng sân khấu
+              được hoàn thiện, tạo nên những tích trò phong phú, đa dạng. Nghệ
+              thuật múa rối nước đạt đến đỉnh cao về mặt kỹ thuật và nghệ thuật
+              biểu diễn.
+            </p>
+            <p>
+              Thời kỳ này, múa rối nước trở thành di sản văn hóa đặc trưng của
+              vùng đồng bằng Bắc Bộ. Các phường rối không ngừng sáng tạo những
+              tích trò mới, kết hợp yếu tố dân gian với những câu chuyện lịch
+              sử, truyền thuyết.
+            </p>
+          </div>
+          <div class="era-image">
+            <img
+              src="https://nhn.1cdn.vn/2023/07/13/mua-roi-5-.jpg"
+              alt="Múa rối nước thời Nguyễn"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thời hiện đại -->
+    <section class="era-section modern-era">
+      <div class="container">
+        <div class="era-content">
+          <div class="era-text">
+            <div class="era-year">1956</div>
+            <h2 class="era-title">Nhà hát Múa rối nước Thăng Long</h2>
+            <p>
+              Nhà hát Múa rối nước Thăng Long được thành lập, đánh dấu bước phát
+              triển mới trong việc bảo tồn và phát huy nghệ thuật truyền thống.
+              Đây là nơi quy tụ những nghệ nhân tài hoa nhất, gìn giữ và phát
+              triển nghệ thuật múa rối nước.
+            </p>
+            <p>
+              Việc thành lập nhà hát chuyên nghiệp đã giúp đưa múa rối nước đến
+              với công chúng trong nước và quốc tế, trở thành một trong những
+              điểm nhấn văn hóa đặc sắc của Hà Nội và Việt Nam.
+            </p>
+          </div>
+          <div class="era-image">
+            <img
+              src="https://statics.vinpearl.com/nha-hat-mua-roi-thang-long-1_1681313360.jpeg"
+              alt="Nhà hát Múa rối Thăng Long"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thời đương đại -->
+    <section class="era-section contemporary-era">
+      <div class="container">
+        <div class="era-content">
+          <div class="era-text">
+            <div class="era-year">2021</div>
+            <h2 class="era-title">Di sản UNESCO</h2>
+            <p>
+              UNESCO chính thức ghi danh Nghệ thuật Múa rối nước Việt Nam vào
+              Danh sách Di sản văn hóa phi vật thể đại diện của nhân loại. Sự
+              kiện này khẳng định giá trị toàn cầu của nghệ thuật truyền thống
+              độc đáo này.
+            </p>
+            <p>
+              Ngày nay, múa rối nước không chỉ là niềm tự hào của người Việt Nam
+              mà còn trở thành sứ giả văn hóa, giới thiệu với bạn bè quốc tế về
+              một di sản nghệ thuật độc đáo, mang đậm bản sắc văn hóa Việt.
+            </p>
+          </div>
+          <div class="era-image">
+            <img
+              src="https://hnm.1cdn.vn/2023/12/23/img_7082.jpeg"
+              alt="Di sản UNESCO"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+      <div class="container">
+        <h2 class="section-title">Hình Ảnh Lịch Sử</h2>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img
+              src="https://images.baodantoc.vn/uploads/2024/Thang-4/Ngay-22/1709087131443/373674556_6612233452224424_4162769098060437302_n.jpg"
+              alt="Múa rối nước truyền thống"
+            />
+            <div class="gallery-caption">
+              <h4>Biểu diễn truyền thống</h4>
+              <p>Hình ảnh múa rối nước tại lễ hội làng quê Bắc Bộ</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img
+              src="https://uploads.nguoidothi.net.vn/content/150f63f4-d4b4-4a7c-93e4-ab50231d30b7.jpg"
+              alt="Nghệ nhân múa rối"
+            />
+            <div class="gallery-caption">
+              <h4>Nghệ nhân lành nghề</h4>
+              <p>Những người giữ hồn cho nghệ thuật truyền thống</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img
+              src="https://photo.znews.vn/w1200/Uploaded/spivpdiv/2023_12_22/roi_nuoc_005.jpg"
+              alt="Con rối cổ"
+            />
+            <div class="gallery-caption">
+              <h4>Con rối cổ</h4>
+              <p>Những tác phẩm nghệ thuật được chế tác thủ công</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img
+              src="https://nhagohiensu.vn/uploads/thuy-dinh-la-gi-1.jpg.webp"
+              alt="Không gian biểu diễn"
+            />
+            <div class="gallery-caption">
+              <h4>Thủy đình</h4>
+              <p>Sân khấu truyền thống nơi diễn ra các buổi biểu diễn</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Scroll reveal animation
+      function revealOnScroll() {
+        const sections = document.querySelectorAll(
+          ".origin-section, .era-section, .features-section, .gallery-section"
+        );
+
+        sections.forEach((section) => {
+          const sectionTop = section.getBoundingClientRect().top;
+          const windowHeight = window.innerHeight;
+          const revealPoint = 150;
+
+          if (sectionTop < windowHeight - revealPoint) {
+            section.classList.add("revealed");
+          } else {
+            // Optional: Remove the class when scrolling back up
+            // section.classList.remove("revealed");
+          }
+        });
+      }
+
+      // Run on load and scroll
+      window.addEventListener("load", revealOnScroll);
+      window.addEventListener("scroll", revealOnScroll);
+    </script>
+  </body>
+</html>
